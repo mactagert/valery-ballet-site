@@ -60,7 +60,8 @@
   function setLang(lang) {
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-ru][data-en]').forEach(function (el) {
-      el.textContent = el.getAttribute('data-' + lang);
+      const text = el.getAttribute('data-' + lang);
+      el.innerHTML = text.replace(/<br\s*\/?>/gi, '<br>');
     });
 
     langButtons.forEach(function (btn) {
