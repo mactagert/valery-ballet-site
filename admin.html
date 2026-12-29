@@ -73,13 +73,14 @@
     outline: none;
     border-color: var(--accent);
   }
+  /* Глазик — идеально по центру поля */
   .password-toggle {
     position: absolute;
-    right: 14px;
+    right: 12px;
     top: 50%;
     transform: translateY(-50%);
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     background: rgba(255,255,255,0.06);
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -89,14 +90,14 @@
     align-items: center;
     justify-content: center;
     z-index: 2;
-    line-height: 1;
   }
   .password-toggle:hover {
     background: rgba(255,255,255,0.12);
     color: var(--accent);
     border-color: var(--accent);
   }
-  .password-toggle svg { width: 20px; height: 20px; display: block; margin: 0; }
+  .password-toggle svg { width: 22px; height: 22px; display: block; margin: 0; }
+  .password-toggle svg path { stroke: currentColor; fill: none; }
   .login-btn {
     width: 100%;
     padding: 14px;
@@ -150,9 +151,9 @@
         <label for="adminPassword">Пароль</label>
         <input type="password" id="adminPassword" placeholder="Введите пароль" required>
         <button type="button" class="password-toggle" id="togglePassword" aria-label="Показать пароль">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
+          <svg viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+            <path d="M1 7a9 9 0 0 1 9 9 9 9 0 0 0-9-9" style="display:none"/>
           </svg>
         </button>
       </div>
@@ -165,22 +166,28 @@
 </div>
 
 <script>
-  const ADMIN_PASSWORD = 'valery2026'; // Можно изменить на свой пароль
+  const ADMIN_PASSWORD = 'valery2026';
 
   /* Глазик — показать/скрыть пароль */
   const toggleBtn = document.getElementById('togglePassword');
   const passwordInput = document.getElementById('adminPassword');
+  const eyePath = toggleBtn.querySelector('path:not([style*="display:none"])');
   let showPassword = false;
 
   if (toggleBtn && passwordInput) {
     toggleBtn.addEventListener('click', function () {
       showPassword = !showPassword;
       passwordInput.type = showPassword ? 'text' : 'password';
-      const path = toggleBtn.querySelector('path');
+
+      const paths = toggleBtn.querySelectorAll('path');
       if (showPassword) {
-        path.setAttribute('d', 'M1 7a9 9 0 0 1 9 9 9 9 0 0 0-9-9m10-1a10 10 0 0 1 10 10c-5.857 0-10-4.143-10-10s4.143-10 10-10');
+        // Глаз открыт
+        paths[0].setAttribute('d', 'M1 7a9 9 0 0 1 9 9 9 9 0 0 0-9-9m10-1a10 10 0 0 1 10 10c-5.857 0-10-4.143-10-10s4.143-10 10-10');
+        paths[1].setAttribute('d', 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z');
       } else {
-        path.setAttribute('d', 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z');
+        // Глаз закрыт
+        paths[0].setAttribute('d', 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z');
+        paths[1].setAttribute('d', 'M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z');
       }
     });
   }
@@ -198,10 +205,8 @@
       const password = passwordInput ? passwordInput.value : '';
       const error = document.getElementById('loginError');
 
-      // Скрываем ошибку при новой попытке
       if (error) error.style.display = 'none';
 
-      // Состояние загрузки кнопки
       const originalText = loginBtn.textContent;
       loginBtn.textContent = 'Вход...';
       loginBtn.disabled = true;
@@ -211,7 +216,6 @@
         try {
           if (password === ADMIN_PASSWORD) {
             localStorage.setItem('valery-admin', 'true');
-            // Используем replace для надёжной навигации
             window.location.replace('admin-dashboard.html');
           } else {
             if (error) {
