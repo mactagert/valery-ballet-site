@@ -50,7 +50,7 @@
     text-align: center;
     margin-bottom: 28px;
   }
-  .form-group { margin-bottom: 18px; }
+  .form-group { margin-bottom: 18px; position: relative; }
   .form-group label {
     display: block;
     color: var(--text-muted);
@@ -60,7 +60,7 @@
   }
   .form-group input {
     width: 100%;
-    padding: 12px 16px;
+    padding: 12px 48px 12px 16px;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -73,6 +73,30 @@
     outline: none;
     border-color: var(--accent);
   }
+  .password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 6px 8px;
+    font-size: 16px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+  .password-toggle:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .password-toggle svg { width: 18px; height: 18px; display: block; }
   .login-btn {
     width: 100%;
     padding: 14px;
@@ -125,6 +149,12 @@
       <div class="form-group">
         <label for="adminPassword">Пароль</label>
         <input type="password" id="adminPassword" placeholder="Введите пароль" required>
+        <button type="button" class="password-toggle" id="togglePassword" aria-label="Показать пароль">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
       </div>
       <button type="submit" class="login-btn">Войти</button>
       <div class="error-msg" id="loginError">Неверный пароль. Попробуйте снова.</div>
@@ -137,19 +167,71 @@
 <script>
   const ADMIN_PASSWORD = 'valery2026'; // Можно изменить на свой пароль
 
-  document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const password = document.getElementById('adminPassword').value;
-    const error = document.getElementById('loginError');
+  /* Глазик — показать/скрыть пароль */
+  const toggleBtn = document.getElementById('togglePassword');
+  const passwordInput = document.getElementById('adminPassword');
+  let showPassword = false;
 
-    if (password === ADMIN_PASSWORD) {
-      localStorage.setItem('valery-admin', 'true');
-      window.location.href = 'admin-dashboard.html';
-    } else {
-      error.style.display = 'block';
-      document.getElementById('adminPassword').value = '';
-    }
-  });
+  if (toggleBtn && passwordInput) {
+    toggleBtn.addEventListener('click', function () {
+      showPassword = !showPassword;
+      passwordInput.type = showPassword ? 'text' : 'password';
+      const path = toggleBtn.querySelector('path');
+      if (showPassword) {
+        path.setAttribute('d', 'M1 7a9 9 0 0 1 9 9 9 9 0 0 0-9-9m10-1a10 10 0 0 1 10 10c-5.857 0-10-4.143-10-10s4.143-10 10-10');
+      } else {
+        path.setAttribute('d', 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z');
+      }
+    });
+  }
+
+  /* Вход в админ-панель */
+  const loginForm = document.getElementById('adminLoginForm');
+  const loginBtn = loginForm.querySelector('.login-btn');
+  const errorEl = document.getElementById('loginError');
+
+  if (loginForm) {
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const password = passwordInput ? passwordInput.value : '';
+      const error = document.getElementById('loginError');
+
+      // Скрываем ошибку при новой попытке
+      if (error) error.style.display = 'none';
+
+      // Состояние загрузки кнопки
+      const originalText = loginBtn.textContent;
+      loginBtn.textContent = 'Вход...';
+      loginBtn.disabled = true;
+      loginBtn.style.opacity = '0.7';
+
+      setTimeout(function() {
+        try {
+          if (password === ADMIN_PASSWORD) {
+            localStorage.setItem('valery-admin', 'true');
+            // Используем replace для надёжной навигации
+            window.location.replace('admin-dashboard.html');
+          } else {
+            if (error) {
+              error.style.display = 'block';
+              error.textContent = 'Неверный пароль. Попробуйте снова.';
+            }
+            passwordInput.value = '';
+            passwordInput.focus();
+          }
+        } catch (err) {
+          console.error('Login error:', err);
+          alert('Ошибка входа. Проверьте консоль браузера.');
+        } finally {
+          loginBtn.textContent = originalText;
+          loginBtn.disabled = false;
+          loginBtn.style.opacity = '1';
+        }
+      }, 300);
+    });
+  }
 </script>
 
 </body>

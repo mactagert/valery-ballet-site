@@ -39,6 +39,24 @@
   }
   .btn-logout:hover { background: rgba(255,255,255,0.15); border-color: var(--accent); }
 
+  .server-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    margin-left: 12px;
+  }
+  .server-status.online { color: #4ade80; border-color: rgba(74, 222, 128, 0.3); background: rgba(74, 222, 128, 0.05); }
+  .server-status.offline { color: #f87171; border-color: rgba(248, 113, 113, 0.3); background: rgba(248, 113, 113, 0.05); }
+  .server-status dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .server-status.online dot { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+  .server-status.offline dot { background: #f87171; box-shadow: 0 0 8px #f87171; }
+
   .tabs { display: flex; gap: 8px; margin-bottom: 32px; border-bottom: 1px solid var(--border); }
   .tab {
     padding: 14px 24px;
@@ -340,9 +358,47 @@ const defaultData = {
   }
 };
 
-// ===== Загрузка данных =====
+// ===== НАСТРОЙКИ СЕРВЕРНОГО ХРАНЕНИЯ =====
+// Укажите URL вашего API для хранения данных.
+// Если не указать — данные будут храниться только в localStorage (текущее устройство).
+// Примеры:
+//   Firebase: 'https://your-project.firebaseio.com/valery-ballet/data.json'
+//   Supabase: 'https://your-project.supabase.co/rest/v1/site_data'
+//   Свой сервер: 'https://api.yourdomain.com/site-data'
+const SERVER_API_URL = ''; // ← вставьте сюда URL вашего API
+
+const STORAGE_KEY = 'valery-admin-data';
+
+// ===== Загрузка данных (с сервера или localStorage) =====
+async function loadFromServer() {
+  if (!SERVER_API_URL) return null;
+  try {
+    const response = await fetch(SERVER_API_URL, { mode: 'cors' });
+    if (response.ok) {
+      return await response.json();
+    }
+  } catch (e) {
+    console.warn('Server unavailable, using localStorage');
+  }
+  return null;
+}
+
+async function saveToServer(data) {
+  if (!SERVER_API_URL) return;
+  try {
+    await fetch(SERVER_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+      mode: 'cors'
+    });
+  } catch (e) {
+    console.warn('Could not save to server');
+  }
+}
+
 function getData(key) {
-  const stored = localStorage.getItem('valery-admin-data');
+  const stored = localStorage.getItem(STORAGE_KEY);
   if (stored) {
     try {
       const parsed = JSON.parse(stored);
@@ -352,21 +408,30 @@ function getData(key) {
   return defaultData[key];
 }
 
-function saveData(key, value) {
+async function saveData(key, value) {
+  // 1. Сохраняем в localStorage (быстро, работает сразу)
   let all = {};
-  const stored = localStorage.getItem('valery-admin-data');
+  const stored = localStorage.getItem(STORAGE_KEY);
   if (stored) {
     try { all = JSON.parse(stored); } catch(e) {}
   }
   all[key] = value;
-  localStorage.setItem('valery-admin-data', JSON.stringify(all));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+
+  // 2. Пытаемся синхронизировать с сервером
+  const fullData = { ...all, updatedAt: new Date().toISOString() };
+  await saveToServer(fullData);
+
   showToast();
 }
 
-function showToast() {
-  const t = document.getElementById('toast');
-  t.style.display = 'block';
-  setTimeout(() => { t.style.display = 'none'; }, 2000);
+// ===== Инициализация с синхронизацией =====
+async function initDataSync() {
+  const serverData = await loadFromServer();
+  if (serverData) {
+    // Если есть данные на сервере — загружаем их в localStorage
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(serverData));
+  }
 }
 
 // ===== Вкладки =====
@@ -526,7 +591,8 @@ function logout() {
 }
 
 // ===== ИНИЦИАЛИЗАЦИЯ =====
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
+  await initDataSync();
   renderPricing();
   renderAbout();
   loadContact();
