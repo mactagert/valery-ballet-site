@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вход в админ-панель | Valery ballet</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { margin: 0; background: var(--bg); font-family: 'Manrope', sans-serif; }
+  .admin-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .login-card {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .login-card .logo {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .login-card img {
+    width: 60px;
+    height: 60px;
+    display: block;
+    margin: 0 auto 12px;
+  }
+  .login-card h2 {
+    color: var(--white);
+    font-size: 24px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .login-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--white);
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .login-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.25s;
+    text-transform: uppercase;
+  }
+  .login-btn:hover { background: var(--accent-hover); }
+  .login-btn:active { transform: scale(0.98); }
+  .error-msg {
+    color: var(--accent);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 16px;
+    display: none;
+  }
+  .back-link {
+    display: block;
+    text-align: center;
+    margin-top: 24px;
+    color: var(--text-muted);
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  @media (max-width: 640px) {
+    .login-card { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="admin-login">
+  <div class="login-card">
+    <div class="logo">
+      <img src="assets/logo.svg" alt="Valery ballet">
+      <h2>Админ-панель</h2>
+      <p>Войдите для управления контентом сайта</p>
+    </div>
+
+    <form id="adminLoginForm">
+      <div class="form-group">
+        <label for="adminPassword">Пароль</label>
+        <input type="password" id="adminPassword" placeholder="Введите пароль" required>
+      </div>
+      <button type="submit" class="login-btn">Войти</button>
+      <div class="error-msg" id="loginError">Неверный пароль. Попробуйте снова.</div>
+    </form>
+
+    <a href="index.html" class="back-link">← Вернуться на сайт</a>
+  </div>
+</div>
+
+<script>
+  const ADMIN_PASSWORD = 'valery2026'; // Можно изменить на свой пароль
+
+  document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const password = document.getElementById('adminPassword').value;
+    const error = document.getElementById('loginError');
+
+    if (password === ADMIN_PASSWORD) {
+      localStorage.setItem('valery-admin', 'true');
+      window.location.href = 'admin-dashboard.html';
+    } else {
+      error.style.display = 'block';
+      document.getElementById('adminPassword').value = '';
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Панель управления | Valery ballet</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { margin: 0; background: var(--bg-alt); font-family: 'Manrope', sans-serif; color: var(--white); }
+  .admin-dashboard { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .admin-header h1 { font-size: 28px; font-weight: 800; margin: 0; }
+  .admin-actions { display: flex; gap: 12px; align-items: center; }
+  .btn-logout {
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-logout:hover { background: rgba(255,255,255,0.15); border-color: var(--accent); }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 32px; border-bottom: 1px solid var(--border); }
+  .tab {
+    padding: 14px 24px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+  .tab:hover { color: var(--accent); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .section-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .section-card h3 {
+    font-size: 18px;
+    margin: 0 0 20px;
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .section-card h3 span { font-size: 14px; font-weight: 500; color: var(--text-muted); }
+
+  /* Form styles */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--white);
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  .btn-save {
+    padding: 12px 24px;
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+  .btn-save:hover { background: var(--accent-hover); }
+  .btn-delete {
+    padding: 10px 16px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+  .btn-delete:hover { border-color: #ff4444; color: #ff4444; }
+
+  /* Pricing card list */
+  .card-list { display: flex; flex-direction: column; gap: 12px; }
+  .card-item {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 14px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .card-item input { font-size: 14px; padding: 8px 12px; }
+  .card-actions { display: flex; gap: 8px; }
+
+  .btn-add-card {
+    padding: 10px 20px;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.25s;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-add-card:hover { background: var(--accent); color: var(--white); }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+  }
+
+  /* Success message */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--accent);
+    color: var(--white);
+    padding: 14px 24px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(46,93,207,0.4);
+    font-size: 14px;
+    font-weight: 600;
+    display: none;
+    z-index: 1000;
+  }
+
+  @media (max-width: 640px) {
+    .admin-dashboard { padding: 16px; }
+    .form-row { grid-template-columns: 1fr; }
+    .card-item { grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; }
+    .card-item input { font-size: 12px; padding: 6px 10px; }
+    .admin-header { flex-direction: column; gap: 16px; align-items: stretch; }
+    .tabs { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">Изменения сохранены!</div>
+
+<div class="admin-dashboard">
+  <div class="admin-header">
+    <h1>Панель управления</h1>
+    <div class="admin-actions">
+      <button class="btn-logout" onclick="logout()">Выйти</button>
+      <a href="index.html" class="btn-logout" style="margin-right: 12px;">Посмотреть сайт</a>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('pricing')">Цены</button>
+    <button class="tab" onclick="showTab('about')">Карточки «Обо мне»</button>
+    <button class="tab" onclick="showTab('contact')">Контакты</button>
+    <button class="tab" onclick="showTab('hero')">Главный экран</button>
+  </div>
+
+  <!-- PRICING TAB -->
+  <div id="tab-pricing" class="tab-content active">
+    <div class="section-card">
+      <h3>Карточки цен<span>Редактируйте тарифы занятий</span></h3>
+      <div class="card-list" id="pricingList"></div>
+      <button class="btn-add-card" onclick="addPricingCard()">+ Добавить тариф</button>
+    </div>
+  </div>
+
+  <!-- ABOUT TAB -->
+  <div id="tab-about" class="tab-content">
+    <div class="section-card">
+      <h3>Карточки «Обо мне»<span>Редактируйте информацию о школе</span></h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Заголовок раздела</label>
+          <input type="text" id="aboutSectionTitle" placeholder="Обо мне">
+        </div>
+        <div class="form-group">
+          <label>Описание раздела</label>
+          <input type="text" id="aboutSectionDesc" placeholder="Студия балета для взрослых">
+        </div>
+      </div>
+      <div id="aboutList" class="card-list"></div>
+      <button class="btn-add-card" onclick="addAboutCard()">+ Добавить карточку</button>
+    </div>
+  </div>
+
+  <!-- CONTACT TAB -->
+  <div id="tab-contact" class="tab-content">
+    <div class="section-card">
+      <h3>Контактная информация<span>Адрес, время работы, соцсети</span></h3>
+      <div class="form-group full">
+        <label>Адрес (строка 1)</label>
+        <input type="text" id="contactAddress1" placeholder="Улица Чуйкова, 136/3">
+      </div>
+      <div class="form-group full">
+        <label>Адрес (строка 2)</label>
+        <input type="text" id="contactAddress2" placeholder="Valery ballet">
+      </div>
+      <div class="form-group full">
+        <label>Адрес (строка 3)</label>
+        <input type="text" id="contactAddress3" placeholder="Студия балета для взрослых">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>WhatsApp номер</label>
+          <input type="text" id="contactWhatsApp" placeholder="+996 776 950 005">
+        </div>
+        <div class="form-group">
+          <label>Instagram</label>
+          <input type="text" id="contactInstagram" placeholder="@valery_ballet.kg">
+        </div>
+      </div>
+      <div class="form-group full">
+        <label>2GIS ссылка</label>
+        <input type="text" id="contactMapUrl" placeholder="https://2gis.kg/bishkek/...">
+      </div>
+      <div class="form-group full">
+        <label>Часы работы</label>
+        <textarea id="contactHours" placeholder="Пн–Пт: 10:00 — 20:00"></textarea>
+      </div>
+      <button class="btn-save" onclick="saveContact()">Сохранить контакты</button>
+    </div>
+  </div>
+
+  <!-- HERO TAB -->
+  <div id="tab-hero" class="tab-content">
+    <div class="section-card">
+      <h3>Главный экран<span>Заголовок и подзаголовок героя</span></h3>
+      <div class="form-group full">
+        <label>Заголовок H1</label>
+        <input type="text" id="heroTitle" placeholder="Valery ballet">
+      </div>
+      <div class="form-group full">
+        <label>Подзаголовок</label>
+        <textarea id="heroSubtitle" placeholder="Студия балета для взрослых в Бишкеке"></textarea>
+      </div>
+      <div class="form-group full">
+        <label>Кнопка CTA</label>
+        <input type="text" id="heroCta" placeholder="Записаться на пробное занятие">
+      </div>
+      <button class="btn-save" onclick="saveHero()">Сохранить главный экран</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===== Проверка авторизации =====
+if (!localStorage.getItem('valery-admin')) {
+  window.location.href = 'admin.html';
+}
+
+// ===== Данные по умолчанию =====
+const defaultData = {
+  pricing: [
+    { name: '8 занятий', price: '8 000 KGS', description: 'Посещайте 8 занятий в месяц' },
+    { name: '12 занятий', price: '11 000 KGS', description: 'Посещайте 12 занятий в месяц' },
+    { name: '16 занятий', price: '14 000 KGS', description: 'Посещайте 16 занятий в месяц' },
+    { name: 'Индивидуальный', price: '2 500 KGS', description: 'Индивидуальное занятие' },
+    { name: 'Абонемент full', price: '25 000 KGS', description: 'Безлимитное посещение' }
+  ],
+  about: [
+    { title: 'Опытные преподаватели', desc: 'Профессиональные педагоги со стажем более 10 лет' },
+    { title: 'Комфортные залы', desc: 'Оборудованные studios с пультом и зеркалами' },
+    { title: 'Гибкий график', desc: 'Занятия утром, днём и вечером в будни и выходные' },
+    { title: 'Для всех уровней', desc: 'Программы для начинающих и продолжающих' }
+  ],
+  contact: {
+    address1: 'Улица Чуйкова, 136/3',
+    address2: 'Valery ballet',
+    address3: 'Студия балета для взрослых',
+    whatsapp: '+996 776 950 005',
+    instagram: '@valery_ballet.kg',
+    mapUrl: 'https://2gis.kg/bishkek/firm/70000001091857697',
+    hours: 'Пн–Пт: 10:00 — 20:00\nСб: 11:00 — 18:00\nВс: выходной'
+  },
+  hero: {
+    title: 'Valery ballet',
+    subtitle: 'Студия балета для взрослых в Бишкеке',
+    cta: 'Записаться на пробное занятие'
+  }
+};
+
+// ===== Загрузка данных =====
+function getData(key) {
+  const stored = localStorage.getItem('valery-admin-data');
+  if (stored) {
+    try {
+      const parsed = JSON.parse(stored);
+      return parsed[key] || defaultData[key];
+    } catch(e) { return defaultData[key]; }
+  }
+  return defaultData[key];
+}
+
+function saveData(key, value) {
+  let all = {};
+  const stored = localStorage.getItem('valery-admin-data');
+  if (stored) {
+    try { all = JSON.parse(stored); } catch(e) {}
+  }
+  all[key] = value;
+  localStorage.setItem('valery-admin-data', JSON.stringify(all));
+  showToast();
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 2000);
+}
+
+// ===== Вкладки =====
+function showTab(tabName) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('tab-' + tabName).classList.add('active');
+}
+
+// ===== ЦЕНЫ =====
+function renderPricing() {
+  const list = document.getElementById('pricingList');
+  const data = getData('pricing');
+  list.innerHTML = '';
+  data.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'card-item';
+    div.innerHTML = `
+      <input type="text" class="p-name" value="${escapeHtml(item.name)}" placeholder="Название">
+      <input type="text" class="p-price" value="${escapeHtml(item.price)}" placeholder="Цена">
+      <input type="text" class="p-desc" value="${escapeHtml(item.description)}" placeholder="Описание">
+      <input type="text" class="p-pos" value="${i + 1}" placeholder="Позиция" style="width:60px;">
+      <div class="card-actions">
+        <button class="btn-delete" onclick="deletePricingCard(${i})">Удалить</button>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function addPricingCard() {
+  const data = getData('pricing');
+  data.push({ name: 'Новый тариф', price: '0 KGS', description: 'Описание тарифа' });
+  saveData('pricing', data);
+  renderPricing();
+}
+
+function deletePricingCard(index) {
+  const data = getData('pricing');
+  data.splice(index, 1);
+  saveData('pricing', data);
+  renderPricing();
+}
+
+function savePricing() {
+  const items = [];
+  document.querySelectorAll('#pricingList .card-item').forEach(el => {
+    items.push({
+      name: el.querySelector('.p-name').value,
+      price: el.querySelector('.p-price').value,
+      description: el.querySelector('.p-desc').value
+    });
+  });
+  saveData('pricing', items);
+}
+
+// ===== ОБО МНЕ =====
+function renderAbout() {
+  const list = document.getElementById('aboutList');
+  const data = getData('about');
+  list.innerHTML = '';
+  data.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'card-item';
+    div.innerHTML = `
+      <input type="text" class="a-title" value="${escapeHtml(item.title)}" placeholder="Заголовок">
+      <input type="text" class="a-desc" value="${escapeHtml(item.desc)}" placeholder="Описание">
+      <div class="card-actions">
+        <button class="btn-delete" onclick="deleteAboutCard(${i})">Удалить</button>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function addAboutCard() {
+  const data = getData('about');
+  data.push({ title: 'Новая карточка', desc: 'Описание карточки' });
+  saveData('about', data);
+  renderAbout();
+}
+
+function deleteAboutCard(index) {
+  const data = getData('about');
+  data.splice(index, 1);
+  saveData('about', data);
+  renderAbout();
+}
+
+function saveAbout() {
+  const title = document.getElementById('aboutSectionTitle').value;
+  const desc = document.getElementById('aboutSectionDesc').value;
+  const items = [];
+  document.querySelectorAll('#aboutList .card-item').forEach(el => {
+    items.push({
+      title: el.querySelector('.a-title').value,
+      desc: el.querySelector('.a-desc').value
+    });
+  });
+  saveData('about', items);
+  saveData('aboutSection', { title, desc });
+}
+
+// ===== КОНТАКТЫ =====
+function loadContact() {
+  const data = getData('contact');
+  document.getElementById('contactAddress1').value = data.address1;
+  document.getElementById('contactAddress2').value = data.address2;
+  document.getElementById('contactAddress3').value = data.address3;
+  document.getElementById('contactWhatsApp').value = data.whatsapp;
+  document.getElementById('contactInstagram').value = data.instagram;
+  document.getElementById('contactMapUrl').value = data.mapUrl;
+  document.getElementById('contactHours').value = data.hours;
+}
+
+function saveContact() {
+  const data = {
+    address1: document.getElementById('contactAddress1').value,
+    address2: document.getElementById('contactAddress2').value,
+    address3: document.getElementById('contactAddress3').value,
+    whatsapp: document.getElementById('contactWhatsApp').value,
+    instagram: document.getElementById('contactInstagram').value,
+    mapUrl: document.getElementById('contactMapUrl').value,
+    hours: document.getElementById('contactHours').value
+  };
+  saveData('contact', data);
+}
+
+// ===== ГЕРОЙ =====
+function loadHero() {
+  const data = getData('hero');
+  document.getElementById('heroTitle').value = data.title;
+  document.getElementById('heroSubtitle').value = data.subtitle;
+  document.getElementById('heroCta').value = data.cta;
+}
+
+function saveHero() {
+  const data = {
+    title: document.getElementById('heroTitle').value,
+    subtitle: document.getElementById('heroSubtitle').value,
+    cta: document.getElementById('heroCta').value
+  };
+  saveData('hero', data);
+}
+
+// ===== УТИЛИТЫ =====
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function logout() {
+  localStorage.removeItem('valery-admin');
+  window.location.href = 'admin.html';
+}
+
+// ===== ИНИЦИАЛИЗАЦИЯ =====
+window.addEventListener('DOMContentLoaded', () => {
+  renderPricing();
+  renderAbout();
+  loadContact();
+  loadHero();
+
+  // Сохранение цен при изменениях (делегирование)
+  document.getElementById('pricingList').addEventListener('input', () => {
+    savePricing();
+  });
+  document.getElementById('aboutList').addEventListener('input', () => {
+    const items = [];
+    document.querySelectorAll('#aboutList .card-item').forEach(el => {
+      items.push({
+        title: el.querySelector('.a-title').value,
+        desc: el.querySelector('.a-desc').value
+      });
+    });
+    saveData('about', items);
+  });
+});
+</script>
+
+</body>
+</html>
