@@ -144,7 +144,7 @@ h1, h2 {
   letter-spacing: 1px;
   color: var(--text-muted);
   background: transparent;
-  border: 1px solid var(--border);
+  border: 0.5px solid var(--border);
   border-radius: var(--radius);
   padding: 6px 12px;
   cursor: pointer;
@@ -168,7 +168,7 @@ h1, h2 {
 }
 
 .nav-toggle {
-  display: none;
+  display: none !important;
   background: none;
   border: none;
   cursor: pointer;
