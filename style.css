@@ -114,6 +114,11 @@ img { max-width: 100%; display: block; }
   text-align: left;
 }
 
+/* Mobile adjustment for Russian header - slightly smaller text on small screens */
+@media (max-width: 640px) {
+  .section-title { font-size: clamp(26px, 4vw, 36px); }
+}
+
 .section-subtitle {
   font-size: clamp(14px, 2vw, 18px);
   font-weight: 400;
