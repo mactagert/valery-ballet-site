@@ -152,7 +152,7 @@ h1, h2 {
 }
 .nav-toggle.open .bar:nth-child(1) {
   transform: rotate(45deg) translate(5px, 6px);
-  background: var(--accent);
+  background: var(--white);
 }
 .nav-toggle.open .bar:nth-child(2) {
   opacity: 0;
@@ -160,7 +160,7 @@ h1, h2 {
 }
 .nav-toggle.open .bar:nth-child(3) {
   transform: rotate(-45deg) translate(5px, -6px);
-  background: var(--accent);
+  background: var(--white);
 }
 
 /* ===== Hero ===== */
@@ -728,7 +728,7 @@ h1, h2 {
     background: #000000;
     flex-direction: column;
     align-items: stretch;
-    padding: 30px 24px;
+    padding: 0;
     gap: 0;
     display: none;
     border-bottom: 1px solid var(--border);
@@ -738,7 +738,7 @@ h1, h2 {
     border-bottom: 1px solid #1a1a1a;
     background: rgba(0, 0, 0, 0.8);
   }
-  .nav-menu li a { display: block; padding: 20px 0; font-size: 17px; }
+  .nav-menu li a { display: block; padding: 10px; font-size: 17px; }
   .nav-menu li a:hover { color: var(--accent); }
   .nav-cta { display: none; }
 }
