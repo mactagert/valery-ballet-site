@@ -52,4 +52,35 @@
   window.addEventListener('scroll', onScroll);
   window.addEventListener('load', onScroll);
   onScroll();
+
+  /* ===== Language switcher ===== */
+  const langButtons = document.querySelectorAll('.lang-btn');
+  const currentLang = localStorage.getItem('valery-lang') || 'ru';
+
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-ru][data-en]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+
+    langButtons.forEach(function (btn) {
+      if (btn.getAttribute('data-lang') === lang) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    localStorage.setItem('valery-lang', lang);
+  }
+
+  langButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const lang = btn.getAttribute('data-lang');
+      setLang(lang);
+    });
+  });
+
+  // Initialize with saved language
+  setLang(currentLang);
 })();

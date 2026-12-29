@@ -27,10 +27,14 @@
     </button>
 
     <ul class="nav-menu" id="nav-menu">
-      <li><a href="#about-me">Обо мне</a></li>
-      <li><a href="#classes-me">Классы</a></li>
-      <li><a href="#projects-me">проекты</a></li>
-      <li><a href="#contact-me">Контакты</a></li>
+      <li><a href="#about-me" data-ru="Обо мне" data-en="About me">Обо мне</a></li>
+      <li><a href="#classes-me" data-ru="Классы" data-en="Classes">Классы</a></li>
+      <li><a href="#projects-me" data-ru="проекты" data-en="Projects">проекты</a></li>
+      <li><a href="#contact-me" data-ru="Контакты" data-en="Contacts">Контакты</a></li>
+      <li class="lang-switcher">
+        <button class="lang-btn active" data-lang="ru">RUS</button>
+        <button class="lang-btn" data-lang="en">ENG</button>
+      </li>
     </ul>
   </div>
 </nav>
@@ -41,10 +45,10 @@
     <video class="hero-video" src="assets/bg-video.webm" autoplay muted loop playsinline></video>
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <h1 class="hero-title">школа балета</h1>
-      <h2 class="hero-disc">Творю на стыке балета контемпорари и театра</h2>
+      <h1 class="hero-title" data-ru="школа балета" data-en="Ballet school">школа балета</h1>
+      <h2 class="hero-disc" data-ru="Творю на стыке балета контемпорари и театра" data-en="Creating at the intersection of ballet, contemporary and theater">Творю на стыке балета контемпорари и театра</h2>
       <div class="hero-cta">
-        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="btn btn-primary" target="_blank" rel="noopener">Записаться на пробное занятие</a>
+        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="btn btn-primary" data-ru="Записаться на пробное занятие" data-en="Book a trial class" target="_blank" rel="noopener">Записаться на пробное занятие</a>
       </div>
     </div>
   </div>
@@ -54,32 +58,32 @@
 <section class="section" id="about-me">
   <div class="container">
     <div class="section-head">
-      <span class="page-tag">Обо мне</span>
-      <h2 class="section-title">Создаю хореографию и визуальные концепты</h2>
-      <p class="section-subtitle">для сцены и видео, где точность, музыкальность и экспрессия стоят на первом месте</p>
+      <span class="page-tag" data-ru="Обо мне" data-en="About me">Обо мне</span>
+      <h2 class="section-title" data-ru="Создаю хореографию и визуальные концепты" data-en="I create choreography and visual concepts">Создаю хореографию и визуальные концепты</h2>
+      <p class="section-subtitle" data-ru="для сцены и видео, где точность, музыкальность и экспрессия стоят на первом месте" data-en="for stage and video, where precision, musicality and expression come first">для сцены и видео, где точность, музыкальность и экспрессия стоят на первом месте</p>
     </div>
     <div class="about-cards">
       <div class="about-card">
-        <h3 class="about-card-title">Хореография</h3>
-        <p class="about-card-desc">Помогаю обрести уверенность в движении.</p>
+        <h3 class="about-card-title" data-ru="Хореография" data-en="Choreography">Хореография</h3>
+        <p class="about-card-desc" data-ru="Помогаю обрести уверенность в движении." data-en="Helping to gain confidence in movement.">Помогаю обрести уверенность в движении.</p>
         <div class="about-card-image"><img src="assets/about-2.webp" alt="Хореография"></div>
       </div>
 
       <div class="about-card">
-        <h3 class="about-card-title">Пластический перформанс</h3>
-        <p class="about-card-desc">Работаю с актерами и профессиональными<br>танцорами</p>
+        <h3 class="about-card-title" data-ru="Пластический перформанс" data-en="Plastic performance">Пластический перформанс</h3>
+        <p class="about-card-desc" data-ru="Работаю с актерами и профессиональными<br>танцорами" data-en="Working with actors and professional<br>dancers">Работаю с актерами и профессиональными<br>танцорами</p>
         <div class="about-card-image"><img src="assets/about-1.webp" alt="Перформанс"></div>
       </div>
 
       <div class="about-card">
-        <h3 class="about-card-title">Режиссура движения</h3>
-        <p class="about-card-desc">Разрабатываю постановки «под ключ»</p>
+        <h3 class="about-card-title" data-ru="Режиссура движения" data-en="Movement directing">Режиссура движения</h3>
+        <p class="about-card-desc" data-ru="Разрабатываю постановки «под ключ»" data-en="Developing turnkey productions">Разрабатываю постановки «под ключ»</p>
         <div class="about-card-image"><img src="assets/about-3.webp" alt="Режиссура движения"></div>
       </div>
 
       <div class="about-card">
-        <h3 class="about-card-title">балет - contemporary</h3>
-        <p class="about-card-desc">Работаю со взрослыми</p>
+        <h3 class="about-card-title" data-ru="балет - contemporary" data-en="Ballet - contemporary">балет - contemporary</h3>
+        <p class="about-card-desc" data-ru="Работаю со взрослыми" data-en="Working with adults">Работаю со взрослыми</p>
         <div class="about-card-image"><img src="assets/gemini-3.webp" alt="балет contemporary"></div>
       </div>
     </div>
@@ -90,11 +94,10 @@
 <section class="section classes-section" id="classes-me">
   <div class="container">
     <div class="section-head">
-      <span class="page-tag">Классы</span>
-      <h2 class="section-title">балет + работа с телом</h2>
+      <span class="page-tag" data-ru="Классы" data-en="Classes">Классы</span>
+      <h2 class="section-title" data-ru="балет + работа с телом" data-en="Ballet + body work">балет + работа с телом</h2>
     </div>
 
-    <!-- Карусель фотографий (две фотографии с отступами) -->
     <div class="photo-carousel">
       <div class="carousel-track">
         <img src="assets/aurora-1.webp" alt="Современный балет">
@@ -107,45 +110,45 @@
       <div class="price-card">
         <div class="price-head">
           <span class="price-count">8</span>
-          <span class="price-unit">занятий</span>
+          <span class="price-unit" data-ru="занятий" data-en="classes">занятий</span>
         </div>
-        <p class="price-desc">1 ЗАМОРОЗКА + КОМФОРТНЫЙ БАЗОВЫЙ РИТМ</p>
-        <div class="price-cost">4500 сом</div>
-        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="btn btn-outline price-btn" target="_blank" rel="noopener">Записаться</a>
+        <p class="price-desc" data-ru="1 ЗАМОРОЗКА + КОМФОРТНЫЙ БАЗОВЫЙ РИТМ" data-en="1 FREEZE + COMFORTABLE BASIC RATE">1 ЗАМОРОЗКА + КОМФОРТНЫЙ БАЗОВЫЙ РИТМ</p>
+        <div class="price-cost" data-ru="4500 сом" data-en="4500 som">4500 сом</div>
+        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="btn btn-outline price-btn" data-ru="Записаться" data-en="Book" target="_blank" rel="noopener">Записаться</a>
       </div>
 
       <!-- 12 занятий -->
       <div class="price-card">
         <div class="price-head">
           <span class="price-count">12</span>
-          <span class="price-unit">занятий</span>
+          <span class="price-unit" data-ru="занятий" data-en="classes">занятий</span>
         </div>
-        <p class="price-desc">ОПТИМАЛЬНО ДЛЯ СТАБИЛЬНОГО ПРОГРЕССА</p>
-        <div class="price-cost">6500 сом</div>
-        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="btn btn-outline price-btn" target="_blank" rel="noopener">Записаться</a>
+        <p class="price-desc" data-ru="ОПТИМАЛЬНО ДЛЯ СТАБИЛЬНОГО ПРОГРЕССА" data-en="OPTIMAL FOR STABLE PROGRESS">ОПТИМАЛЬНО ДЛЯ СТАБИЛЬНОГО ПРОГРЕССА</p>
+        <div class="price-cost" data-ru="6500 сом" data-en="6500 som">6500 сом</div>
+        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="btn btn-outline price-btn" data-ru="Записаться" data-en="Book" target="_blank" rel="noopener">Записаться</a>
       </div>
 
       <!-- 16 занятий -->
       <div class="price-card price-card--featured">
-        <div class="price-badge">ВЫГОДНОЕ ПРЕДЛОЖЕНИЕ</div>
+        <div class="price-badge" data-ru="ВЫГОДНОЕ ПРЕДЛОЖЕНИЕ" data-en="GREAT OFFER">ВЫГОДНОЕ ПРЕДЛОЖЕНИЕ</div>
         <div class="price-head">
           <span class="price-count">16</span>
-          <span class="price-unit">занятий</span>
+          <span class="price-unit" data-ru="занятий" data-en="classes">занятий</span>
         </div>
-        <p class="price-desc">МАКСИМАЛЬНЫЙ РЕЗУЛЬАТ</p>
-        <div class="price-cost">8000 сом</div>
-        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="btn btn-primary price-btn" target="_blank" rel="noopener">Записаться</a>
+        <p class="price-desc" data-ru="МАКСИМАЛЬНЫЙ РЕЗУЛЬАТ" data-en="MAXIMUM RESULT">МАКСИМАЛЬНЫЙ РЕЗУЛЬАТ</p>
+        <div class="price-cost" data-ru="8000 сом" data-en="8000 som">8000 сом</div>
+        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="btn btn-primary price-btn" data-ru="Записаться" data-en="Book" target="_blank" rel="noopener">Записаться</a>
       </div>
 
       <!-- Индивидуальная -->
       <div class="price-card">
         <div class="price-head">
           <span class="price-count">1</span>
-          <span class="price-unit">занятие</span>
+          <span class="price-unit" data-ru="занятие" data-en="class">занятие</span>
         </div>
-        <p class="price-desc">ИНДИВИДУАЛЬНАЯ ТРЕНИРОВКА СО МНОЙ</p>
-        <div class="price-cost">4000 сом</div>
-        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="btn btn-outline price-btn" target="_blank" rel="noopener">Записаться</a>
+        <p class="price-desc" data-ru="ИНДИВИДУАЛЬНАЯ ТРЕНИРОВКА СО МНОЙ" data-en="INDIVIDUAL TRAINING WITH ME">ИНДИВИДУАЛЬНАЯ ТРЕНИРОВКА СО МНОЙ</p>
+        <div class="price-cost" data-ru="4000 сом" data-en="4000 som">4000 сом</div>
+        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="btn btn-outline price-btn" data-ru="Записаться" data-en="Book" target="_blank" rel="noopener">Записаться</a>
       </div>
 
       <!-- Full pass -->
@@ -154,9 +157,9 @@
           <span class="price-count">full pass</span>
           <span class="price-unit"></span>
         </div>
-        <p class="price-desc">БЕЗ ОГРАНИЧЕНИЙ НА МЕСЯЦ ДЛЯ ПОЛНОГО ПОГРУЖЕНИЯ</p>
-        <div class="price-cost">4000 сом</div>
-        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="btn btn-outline price-btn" target="_blank" rel="noopener">Записаться</a>
+        <p class="price-desc" data-ru="БЕЗ ОГРАНИЧЕНИЙ НА МЕСЯЦ ДЛЯ ПОЛНОГО ПОГРУЖЕНИЯ" data-en="UNLIMITED FOR A MONTH FOR FULL IMMERSION">БЕЗ ОГРАНИЧЕНИЙ НА МЕСЯЦ ДЛЯ ПОЛНОГО ПОГРУЖЕНИЯ</p>
+        <div class="price-cost" data-ru="4000 сом" data-en="4000 som">4000 сом</div>
+        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="btn btn-outline price-btn" data-ru="Записаться" data-en="Book" target="_blank" rel="noopener">Записаться</a>
       </div>
     </div>
   </div>
@@ -166,8 +169,8 @@
 <section class="section projects-section" id="projects-me">
   <div class="container">
     <div class="section-head">
-      <span class="page-tag">проекты</span>
-      <h2 class="section-title">какие проекты?</h2>
+      <span class="page-tag" data-ru="проекты" data-en="Projects">проекты</span>
+      <h2 class="section-title" data-ru="какие проекты?" data-en="What projects?">какие проекты?</h2>
     </div>
     <div class="video-grid">
       <div class="video-card">
@@ -191,32 +194,32 @@
   <div class="container">
     <div class="contact-inner">
       <div class="contact-text">
-        <span class="page-tag">Контакты</span>
-        <h2 class="section-title">СВЯЗАТЬСЯ СО МНОЙ</h2>
+        <span class="page-tag" data-ru="Контакты" data-en="Contacts">Контакты</span>
+        <h2 class="section-title" data-ru="СВЯЗАТЬСЯ СО МНОЙ" data-en="CONTACT ME">СВЯЗАТЬСЯ СО МНОЙ</h2>
       </div>
       <div class="socials">
-        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="social" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <a href="https://api.whatsapp.com/send/?phone=996776950005&text&type=phone_number&app_absent=0" class="social" data-ru="WhatsApp" data-en="WhatsApp" target="_blank" rel="noopener" aria-label="WhatsApp">
           <img src="assets/ic-whatsapp.png" alt="WhatsApp"> WhatsApp
         </a>
-        <a href="https://www.youtube.com/@valery_ballet?si=g0DTxCipRtQwj3gx" class="social" target="_blank" rel="noopener" aria-label="YouTube">
+        <a href="https://www.youtube.com/@valery_ballet?si=g0DTxCipRtQwj3gx" class="social" data-ru="YouTube" data-en="YouTube" target="_blank" rel="noopener" aria-label="YouTube">
           <img src="assets/ic-youtube.png" alt="YouTube"> YouTube
         </a>
-        <a href="https://www.instagram.com/valery_ballet.kg?igsh=MWhjbmdpeTJwanpsdA%3D%3D&utm_source=qr" class="social" target="_blank" rel="noopener" aria-label="Instagram">
+        <a href="https://www.instagram.com/valery_ballet.kg?igsh=MWhjbmdpeTJwanpsdA%3D%3D&utm_source=qr" class="social" data-ru="Instagram" data-en="Instagram" target="_blank" rel="noopener" aria-label="Instagram">
           <img src="assets/ic-instagram.png" alt="Instagram"> Instagram
         </a>
       </div>
       <div class="map-section">
-        <div class="map-title">Как нас найти</div>
+        <div class="map-title" data-ru="Как нас найти" data-en="How to find us">Как нас найти</div>
         <div class="contact-map">
-          <div class="map-address">Улица Чуйкова, 136/3<br>Valery ballet<br>Студия балета для взрослых</div>
-          <a href="https://2gis.kg/bishkek/firm/70000001091857697" class="map-link" target="_blank" rel="noopener">
+          <div class="map-address" data-ru="Улица Чуйкова, 136/3<br>Valery ballet<br>Студия балета для взрослых" data-en="Chuykova St, 136/3<br>Valery ballet<br>Adult ballet studio">Улица Чуйкова, 136/3<br>Valery ballet<br>Студия балета для взрослых</div>
+          <a href="https://2gis.kg/bishkek/firm/70000001091857697" class="map-link" data-ru="Открыть на 2GIS" data-en="Open on 2GIS" target="_blank" rel="noopener">
             <img src="assets/map-2gis.webp" alt="Карта 2GIS" class="map-img">
           </a>
         </div>
       </div>
       <div class="contact-hours">
-        <div class="hours-title">Часы работы</div>
-        <p class="hours-desc">Пн–Пт: 10:00 — 20:00<br>Сб: 11:00 — 18:00<br>Вс: выходной</p>
+        <div class="hours-title" data-ru="Часы работы" data-en="Working hours">Часы работы</div>
+        <p class="hours-desc" data-ru="Пн–Пт: 10:00 — 20:00<br>Сб: 11:00 — 18:00<br>Вс: выходной" data-en="Mon–Fri: 10:00 — 20:00<br>Sat: 11:00 — 18:00<br>Sun: closed">Пн–Пт: 10:00 — 20:00<br>Сб: 11:00 — 18:00<br>Вс: выходной</p>
       </div>
     </div>
   </div>
@@ -226,9 +229,9 @@
 <footer class="footer">
   <div class="container footer-inner">
     <div class="footer-brand">Valery ballet</div>
-    <div class="footer-copy">© 2027 @OKDTRZN</div>
+    <div class="footer-copy" data-ru="© 2027 @OKDTRZN" data-en="© 2027 @OKDTRZN">© 2027 @OKDTRZN</div>
     <div class="footer-legal">
-      <a href="#" class="privacy">Политика конфиденциальности</a>
+      <a href="#" class="privacy" data-ru="Политика конфиденциальности" data-en="Privacy policy">Политика конфиденциальности</a>
     </div>
   </div>
 </footer>

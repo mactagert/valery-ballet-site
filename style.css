@@ -130,6 +130,43 @@ h1, h2 {
 .nav-menu li a:focus,
 .nav-menu li a.active { color: var(--accent); }
 
+/* Language switcher */
+.lang-switcher {
+  display: flex;
+  gap: 6px;
+  margin-left: 24px;
+}
+
+.lang-btn {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.lang-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lang-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+.lang-btn.active:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
 .nav-toggle {
   display: none;
   background: none;
@@ -741,4 +778,15 @@ h1, h2 {
   .nav-menu li a { display: block; padding: 10px; font-size: 17px; }
   .nav-menu li a:hover { color: var(--accent); }
   .nav-cta { display: none; }
+
+  .lang-switcher {
+    margin-left: 0;
+    justify-content: center;
+    padding: 16px 0;
+    border-top: 1px solid #1a1a1a;
+  }
+  .lang-btn {
+    font-size: 14px;
+    padding: 10px 16px;
+  }
 }
