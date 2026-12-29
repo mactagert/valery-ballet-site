@@ -570,13 +570,22 @@ h1, h2 {
   transition: 0.25s;
 }
 
-.social img {
-  width: 22px;
-  height: 22px;
+.social-icon {
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   object-fit: contain;
   filter: grayscale(0) opacity(1);
   transition: 0.25s;
+}
+
+.social-icon.whatsapp-icon { filter: grayscale(0) opacity(1); }
+.social-icon.youtube-icon { filter: grayscale(0) opacity(1); }
+.social-icon.instagram-icon { filter: grayscale(0) opacity(1); }
+
+.social-icon:hover {
+  filter: grayscale(0) opacity(1);
+  filter: drop-shadow(0 0 8px rgba(46, 93, 207, 0.6));
 }
 
 .social:hover {
@@ -632,7 +641,10 @@ h1, h2 {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .contact-hours {
