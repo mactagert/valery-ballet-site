@@ -111,4 +111,52 @@
     localStorage.setItem('valery-cookies', 'false');
     cookieBanner.style.display = 'none';
   });
+
+  /* ===== Page transitions ===== */
+  const transition = document.getElementById('page-transition');
+
+  function startTransition(href) {
+    if (!transition) return;
+    transition.classList.add('is-active');
+    setTimeout(function () {
+      window.location.href = href;
+    }, 400);
+  }
+
+  document.querySelectorAll('a[href]').forEach(function (link) {
+    const href = link.getAttribute('href');
+    if (!href) return;
+    // Skip external links, mailto, tel, and anchors on same page
+    if (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('#')) return;
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      startTransition(href);
+    });
+  });
+
+  // Fade in transition overlay on page load, then remove
+  window.addEventListener('load', function () {
+    if (transition) {
+      transition.classList.remove('is-active');
+    }
+  });
+
+  /* ===== Scroll reveal animations ===== */
+  const revealElements = document.querySelectorAll('.reveal');
+
+  function revealOnScroll() {
+    const windowHeight = window.innerHeight;
+    const elementVisible = 100;
+
+    revealElements.forEach(function (el) {
+      const elementTop = el.getBoundingClientRect().top;
+      if (elementTop < windowHeight - elementVisible) {
+        el.classList.add('is-visible');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('load', revealOnScroll);
+  revealOnScroll();
 })();
