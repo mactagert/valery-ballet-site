@@ -57,6 +57,44 @@
   .server-status.online dot { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
   .server-status.offline dot { background: #f87171; box-shadow: 0 0 8px #f87171; }
 
+  /* ===== Админ-панель: компактные шрифты (переопределяют style.css) ===== */
+  .admin-dashboard h1,
+  .admin-dashboard h2,
+  .admin-dashboard h3,
+  .admin-dashboard h4,
+  .admin-dashboard h5,
+  .admin-dashboard h6 {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    margin: 0 0 12px !important;
+    line-height: 1.4 !important;
+  }
+  .admin-dashboard h1 { font-size: 22px !important; }
+  .admin-dashboard h3 { font-size: 16px !important; }
+  .admin-dashboard p {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    margin: 0 0 12px !important;
+  }
+  .admin-dashboard label {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+  }
+  .admin-dashboard input,
+  .admin-dashboard textarea,
+  .admin-dashboard select {
+    font-size: 14px !important;
+  }
+  .admin-dashboard .btn-save,
+  .admin-dashboard .btn-delete,
+  .admin-dashboard .btn-add-card,
+  .admin-dashboard .btn-logout,
+  .admin-dashboard .tab {
+    font-size: 14px !important;
+  }
+
   .tabs { display: flex; gap: 8px; margin-bottom: 32px; border-bottom: 1px solid var(--border); }
   .tab {
     padding: 14px 24px;
@@ -466,15 +504,14 @@ function renderPricing() {
 function addPricingCard() {
   const data = getData('pricing');
   data.push({ name: 'Новый тариф', price: '0 KGS', description: 'Описание тарифа' });
-  saveData('pricing', data);
-  renderPricing();
+  saveData('pricing', data).then(() => renderPricing());
 }
 
 function deletePricingCard(index) {
   const data = getData('pricing');
+  if (!data || !Array.isArray(data)) return;
   data.splice(index, 1);
-  saveData('pricing', data);
-  renderPricing();
+  saveData('pricing', data).then(() => renderPricing());
 }
 
 function savePricing() {
@@ -511,15 +548,14 @@ function renderAbout() {
 function addAboutCard() {
   const data = getData('about');
   data.push({ title: 'Новая карточка', desc: 'Описание карточки' });
-  saveData('about', data);
-  renderAbout();
+  saveData('about', data).then(() => renderAbout());
 }
 
 function deleteAboutCard(index) {
   const data = getData('about');
+  if (!data || !Array.isArray(data)) return;
   data.splice(index, 1);
-  saveData('about', data);
-  renderAbout();
+  saveData('about', data).then(() => renderAbout());
 }
 
 function saveAbout() {
