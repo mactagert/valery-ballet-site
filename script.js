@@ -55,12 +55,34 @@
 
   /* ===== Language switcher ===== */
   const langButtons = document.querySelectorAll('.lang-btn');
-  const currentLang = localStorage.getItem('valery-lang') || 'ru';
+  const savedLang = localStorage.getItem('valery-lang');
+  const browserLanguages = navigator.languages && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || 'ru'];
+  const detectedLang = browserLanguages.some(function (language) {
+    return language.toLowerCase().startsWith('en');
+  }) ? 'en' : 'ru';
+  const currentLang = savedLang === 'ru' || savedLang === 'en'
+    ? savedLang
+    : detectedLang;
 
   function setLang(lang) {
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-ru][data-en]').forEach(function (el) {
       const text = el.getAttribute('data-' + lang);
+
+      if (el.querySelector('img, picture, svg')) {
+        const textNodes = Array.from(el.childNodes).filter(function (node) {
+          return node.nodeType === Node.TEXT_NODE && node.textContent.trim();
+        });
+
+        if (textNodes.length) {
+          const plainText = text.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').trim();
+          textNodes[0].textContent = ' ' + plainText;
+        }
+        return;
+      }
+
       el.innerHTML = text.replace(/<br\s*\/?>/gi, '<br>');
     });
 
