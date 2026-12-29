@@ -791,3 +791,62 @@ h1, h2 {
     padding: 10px 16px;
   }
 }
+
+/* Cookie consent banner */
+.cookie-banner {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 480px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  z-index: 1000;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.cookie-banner p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+
+.cookie-banner .cookie-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.cookie-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+  border: none;
+  text-transform: uppercase;
+}
+
+.cookie-btn--accept {
+  background: var(--accent);
+  color: var(--white);
+}
+
+.cookie-btn--accept:hover {
+  background: var(--accent-hover);
+}
+
+.cookie-btn--decline {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.cookie-btn--decline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

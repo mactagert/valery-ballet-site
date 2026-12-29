@@ -84,4 +84,31 @@
 
   // Initialize with saved language
   setLang(currentLang);
+
+  /* ===== Cookie consent ===== */
+  const cookieBanner = document.createElement('div');
+  cookieBanner.className = 'cookie-banner';
+  cookieBanner.innerHTML = `
+    <p>Мы используем куки для улучшения работы сайта и анализа посещаемости. Продолжая пользоваться сайтом, вы соглашаетесь с нашей <a href="privacy.html" style="color: var(--accent); text-decoration: underline;">Политикой конфиденциальности</a>.</p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-btn--decline">Отклонить</button>
+      <button class="cookie-btn cookie-btn--accept">Принять</button>
+    </div>
+  `;
+  document.body.appendChild(cookieBanner);
+
+  const accepted = localStorage.getItem('valery-cookies');
+  if (accepted === 'true') {
+    cookieBanner.style.display = 'none';
+  }
+
+  document.querySelector('.cookie-btn--accept').addEventListener('click', function () {
+    localStorage.setItem('valery-cookies', 'true');
+    cookieBanner.style.display = 'none';
+  });
+
+  document.querySelector('.cookie-btn--decline').addEventListener('click', function () {
+    localStorage.setItem('valery-cookies', 'false');
+    cookieBanner.style.display = 'none';
+  });
 })();
