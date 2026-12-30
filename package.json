@@ -1,0 +1,31 @@
+{
+  "name": "site_extended",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+ "scripts": {
+  "lint": "eslint .",
+  "tsc": "tsc --noEmit",
+  "test": "vitest",
+  "test:ui": "vitest --ui",
+  "lighthouse": "lighthouse https://valeryballet.site.je --view",
+  "playwright": "playwright test"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mactagert/valery-ballet-site.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mactagert/valery-ballet-site/issues"
+  },
+  "homepage": "https://github.com/mactagert/valery-ballet-site#readme",
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "lighthouse": "^13.9.1",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

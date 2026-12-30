@@ -2,10 +2,12 @@
    Valery ballet — site scripts
    ========================================= */
 (function () {
+  'use strict';
+
+  // Mobile menu toggle
   const toggle = document.querySelector('.nav-toggle');
   const menu = document.getElementById('nav-menu');
 
-  // Mobile menu toggle
   if (toggle && menu) {
     toggle.addEventListener('click', function () {
       const isOpen = menu.classList.toggle('open');
@@ -53,39 +55,40 @@
   window.addEventListener('load', onScroll);
   onScroll();
 
-  /* ===== Language switcher ===== */
+  /* ===== Language switcher (безопасный — не трогает изображения) ===== */
   const langButtons = document.querySelectorAll('.lang-btn');
   const savedLang = localStorage.getItem('valery-lang');
-  const browserLanguages = navigator.languages && navigator.languages.length
-    ? navigator.languages
-    : [navigator.language || 'ru'];
-  const detectedLang = browserLanguages.some(function (language) {
-    return language.toLowerCase().startsWith('en');
-  }) ? 'en' : 'ru';
-  const currentLang = savedLang === 'ru' || savedLang === 'en'
-    ? savedLang
-    : detectedLang;
+  const currentLang = savedLang === 'ru' || savedLang === 'en' ? savedLang : 'ru';
 
   function setLang(lang) {
     document.documentElement.lang = lang;
+
     document.querySelectorAll('[data-ru][data-en]').forEach(function (el) {
       const text = el.getAttribute('data-' + lang);
+      if (!text) return;
 
+      // Если в элементе есть img, picture, svg — меняем только текстовые узлы
       if (el.querySelector('img, picture, svg')) {
         const textNodes = Array.from(el.childNodes).filter(function (node) {
           return node.nodeType === Node.TEXT_NODE && node.textContent.trim();
         });
 
-        if (textNodes.length) {
+        if (textNodes.length > 0) {
           const plainText = text.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').trim();
-          textNodes[0].textContent = ' ' + plainText;
+          textNodes[0].textContent = plainText;
+          // Очищаем остальные текстовые узлы
+          for (let i = 1; i < textNodes.length; i++) {
+            textNodes[i].textContent = '';
+          }
         }
         return;
       }
 
+      // Обычный текст — заменяем содержимое
       el.innerHTML = text.replace(/<br\s*\/?>/gi, '<br>');
     });
 
+    // Переключатель кнопок
     langButtons.forEach(function (btn) {
       if (btn.getAttribute('data-lang') === lang) {
         btn.classList.add('active');
@@ -111,7 +114,7 @@
   const cookieBanner = document.createElement('div');
   cookieBanner.className = 'cookie-banner';
   cookieBanner.innerHTML = `
-    <p>Мы используем куки для улучшения работы сайта и анализа посещаемости. Продолжая пользоваться сайтом, вы соглашаетесь с нашей <a href="privacy.html" style="color: var(--accent); text-decoration: underline;">Политикой конфиденциальности</a>.</p>
+    <p>Мы используем куки для улучшения работы сайта и анализа посещаемости. Продолжая пользоваться сайтом, вы соглашаетесь с нашей <a href="privacy.php" style="color: var(--accent); text-decoration: underline;">Политикой конфиденциальности</a>.</p>
     <div class="cookie-actions">
       <button class="cookie-btn cookie-btn--decline">Отклонить</button>
       <button class="cookie-btn cookie-btn--accept">Принять</button>
@@ -181,4 +184,70 @@
   window.addEventListener('scroll', revealOnScroll);
   window.addEventListener('load', revealOnScroll);
   revealOnScroll();
+
+  /* ===== Carousel (2 фото сразу, как в Instagram) ===== */
+  (function () {
+    const track = document.querySelector('.carousel-track');
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+    const prevBtn = document.querySelector('.carousel-prev');
+    const nextBtn = document.querySelector('.carousel-next');
+
+    if (!track || slides.length === 0) return;
+
+    let currentPage = 0;
+
+    function getSlidesPerView() {
+      return window.innerWidth <= 640 ? 1 : 2;
+    }
+
+    function updateCarousel() {
+      const spv = getSlidesPerView();
+      const maxPage = Math.ceil(slides.length / spv) - 1;
+
+      if (currentPage > maxPage) currentPage = maxPage;
+      if (currentPage < 0) currentPage = 0;
+
+      const offset = currentPage * spv * (100 / spv);
+      track.style.transform = 'translateX(-' + offset + '%)';
+
+      dots.forEach(function (dot, index) {
+        dot.classList.toggle('active', index === currentPage);
+      });
+    }
+
+    function nextPage() {
+      const spv = getSlidesPerView();
+      const maxPage = Math.ceil(slides.length / spv) - 1;
+      if (currentPage < maxPage) {
+        currentPage++;
+        updateCarousel();
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        currentPage--;
+        updateCarousel();
+      }
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', nextPage);
+    if (prevBtn) prevBtn.addEventListener('click', prevPage);
+
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        currentPage = parseInt(dot.getAttribute('data-page'));
+        updateCarousel();
+      });
+    });
+
+    window.addEventListener('resize', function () {
+      updateCarousel();
+    });
+
+    // Автопрокрутка каждые 6 секунд
+    setInterval(nextPage, 6000);
+  })();
+
 })();

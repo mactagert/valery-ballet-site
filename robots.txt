@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mactagert.github.io/valery-ballet-site/sitemap.xml
+Sitemap: https://valeryballet.site.je/sitemap.xml

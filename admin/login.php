@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   .form-group input { width: 100%; padding: 12px 52px 12px 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; color: var(--white); font-size: 15px; font-family: inherit; box-sizing: border-box; }
   .form-group input:focus { outline: none; border-color: var(--accent); }
   .password-toggle {
-    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    position: absolute; right: 4px; top: 69%; transform: translateY(-50%);
     width: 44px; height: 44px; background: rgba(255,255,255,0.06); border: 1px solid var(--border);
     border-radius: 8px; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2;
   }
