@@ -5,9 +5,12 @@ $pdo = getDb();
 
 // ===== Загрузка данных из базы =====
 $hero = [];
-$stmt = $pdo->query("SELECT setting_key, setting_value FROM site_settings");
+$stmt = $pdo->query("SELECT setting_key, setting_value, setting_value_en FROM site_settings");
 while ($row = $stmt->fetch()) {
-    $hero[$row['setting_key']] = $row['setting_value'];
+    $hero[$row['setting_key']] = [
+        'ru' => $row['setting_value'],
+        'en' => $row['setting_value_en']
+    ];
 }
 
 $pricing = $pdo->query("SELECT * FROM pricing_tiers ORDER BY position ASC")->fetchAll();
@@ -15,12 +18,15 @@ $about = $pdo->query("SELECT * FROM about_cards ORDER BY position ASC")->fetchAl
 $contact = $pdo->query("SELECT * FROM contact_info WHERE id=1")->fetch();
 
 // Fallback значения если база пустая
-$hero_title_ru = $hero['hero_title'] ?? 'школа балета';
-$hero_title_en = $hero['hero_title_en'] ?? 'Ballet school';
-$hero_subtitle_ru = $hero['hero_subtitle'] ?? 'Творю на стыке балета конTEMporari и театра';
-$hero_subtitle_en = $hero['hero_subtitle_en'] ?? 'Creating at the intersection of ballet, contemporary and theater';
-$hero_cta_ru = $hero['hero_cta'] ?? 'Записаться на пробное занятие';
-$hero_cta_en = $hero['hero_cta_en'] ?? 'Book a trial class';
+$hero_title_ru = $hero['hero_title']['ru'] ?? 'школа балета';
+$hero_title_en = $hero['hero_title']['en'] ?? 'Ballet school';
+$hero_subtitle_ru = $hero['hero_subtitle']['ru'] ?? 'Творю на стыке балета конTEMporari и театра';
+$hero_subtitle_en = $hero['hero_subtitle']['en'] ?? 'Creating at the intersection of ballet, contemporary and theater';
+$hero_cta_ru = $hero['hero_cta']['ru'] ?? 'Записаться на пробное занятие';
+$hero_cta_en = $hero['hero_cta']['en'] ?? 'Book a trial class';
+$hero_cta_url_ru = $hero['hero_cta_url']['ru'] ?? 'https://api.whatsapp.com/send/?phone=996776950005';
+$hero_cta_url_en = $hero['hero_cta_url']['en'] ?? 'https://api.whatsapp.com/send/?phone=996776950005';
+$hero_image_url = $hero['hero_image']['ru'] ?? 'assets/bg-video.webm';
 
 $whatsapp_phone = $contact['whatsapp'] ?? '+996 776 950 005';
 $whatsapp_digits = preg_replace('/[^0-9]/', '', $whatsapp_phone);
@@ -85,13 +91,17 @@ $address3_en = htmlspecialchars($contact['address_line3_en'] ?? 'Adult ballet st
 <!-- Hero -->
 <section class="hero reveal" id="hero">
   <div class="container">
-    <video class="hero-video" src="assets/bg-video.webm" autoplay muted loop playsinline></video>
+    <?php if ($hero_image_url && strpos($hero_image_url, '.webm') !== false): ?>
+      <video class="hero-video" src="<?php echo $hero_image_url; ?>" autoplay muted loop playsinline></video>
+    <?php else: ?>
+      <img class="hero-video" src="<?php echo $hero_image_url; ?>" alt="Главное изображение" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;z-index:1;">
+    <?php endif; ?>
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <h1 class="hero-title" id="heroTitleEl" data-ru="<?php echo htmlspecialchars($hero_title_ru); ?>" data-en="<?php echo htmlspecialchars($hero_title_en); ?>"><?php echo htmlspecialchars($hero_title_ru); ?></h1>
       <h2 class="hero-disc" id="heroSubtitleEl" data-ru="<?php echo htmlspecialchars($hero_subtitle_ru); ?>" data-en="<?php echo htmlspecialchars($hero_subtitle_en); ?>"><?php echo htmlspecialchars($hero_subtitle_ru); ?></h2>
       <div class="hero-cta">
-        <a href="https://api.whatsapp.com/send/?phone=<?php echo $whatsapp_digits; ?>&text&type=phone_number&app_absent=0" class="btn btn-primary" id="heroCtaBtn" data-ru="<?php echo htmlspecialchars($hero_cta_ru); ?>" data-en="<?php echo htmlspecialchars($hero_cta_en); ?>" target="_blank" rel="noopener"><?php echo htmlspecialchars($hero_cta_ru); ?></a>
+        <a href="<?php echo htmlspecialchars($hero_cta_url_ru); ?>" class="btn btn-primary" id="heroCtaBtn" data-ru="<?php echo htmlspecialchars($hero_cta_ru); ?>" data-en="<?php echo htmlspecialchars($hero_cta_en); ?>" target="_blank" rel="noopener"><?php echo htmlspecialchars($hero_cta_ru); ?></a>
       </div>
     </div>
   </div>
@@ -174,7 +184,7 @@ $address3_en = htmlspecialchars($contact['address_line3_en'] ?? 'Adult ballet st
         </div>
         <p class="price-desc" data-ru="<?php echo htmlspecialchars($tier['description']); ?>" data-en="<?php echo htmlspecialchars($tier['description_en'] ?? $tier['description']); ?>"><?php echo htmlspecialchars($tier['description']); ?></p>
         <div class="price-cost" data-ru="<?php echo htmlspecialchars($tier['price']); ?>" data-en="<?php echo htmlspecialchars($tier['price_en'] ?? $tier['price']); ?>"><?php echo htmlspecialchars($tier['price']); ?></div>
-        <a href="https://api.whatsapp.com/send/?phone=<?php echo $whatsapp_digits; ?>&text&type=phone_number&app_absent=0" class="btn btn-outline price-btn<?php echo $tier['is_featured'] ? ' price-btn--primary' : ''; ?>" target="_blank" rel="noopener" data-ru="Записаться" data-en="Book">Записаться</a>
+        <a href="<?php echo htmlspecialchars($whatsapp_digits ? 'https://api.whatsapp.com/send/?phone=' . $whatsapp_digits . '&text&type=phone_number&app_absent=0' : '#'); ?>" class="btn btn-outline price-btn<?php echo $tier['is_featured'] ? ' price-btn--primary' : ''; ?>" target="_blank" rel="noopener" data-ru="Записаться" data-en="Book">Записаться</a>
       </div>
       <?php endforeach; ?>
     </div>
@@ -240,7 +250,7 @@ $address3_en = htmlspecialchars($contact['address_line3_en'] ?? 'Adult ballet st
       <div class="contact-hours">
         <div class="hours-title" data-ru="Часы работы" data-en="Working hours">Часы работы</div>
         <p class="hours-desc" data-ru="<?php echo $hours_ru; ?>" data-en="<?php echo $hours_en; ?>">
-          <span style="display: block; margin-bottom: 4px;"><?php echo str_replace('<br>', '', $hours_ru); ?></span>
+          <?php echo $hours_ru; ?>
         </p>
       </div>
     </div>
